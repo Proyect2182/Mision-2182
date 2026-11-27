@@ -1,478 +1,307 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Misión 28.12</title>
+
+<title>Coming Soon</title>
 
 <style>
-:root {
-    --background: #17151a;
-    --panel: #242027;
-    --gold: #d5b77a;
-    --text: #eee5d5;
-    --muted: #a99e91;
-    --border: #51443a;
-}
-
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: Georgia, serif;
+    background: #050505;
+    color: #f1f1f1;
     min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
 }
 
 .container {
-    width: 90%;
-    max-width: 720px;
-    margin: auto;
-    padding: 35px 0 50px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 15px;
-}
-
-.logo {
-    color: var(--gold);
-    letter-spacing: 3px;
-    font-size: 12px;
-}
-
-.status {
-    font-family: Arial, sans-serif;
-    color: #b9cba9;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.hero {
+    width: 100%;
+    max-width: 560px;
     text-align: center;
-    padding: 65px 10px 40px;
 }
 
-.hero h1 {
-    font-size: clamp(30px, 7vw, 48px);
-    color: var(--gold);
-    font-weight: normal;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+h1 {
+    font-size: clamp(30px, 7vw, 42px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 48px;
 }
 
-.hero p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.7;
-}
+/* GRID DEL CONTADOR */
 
 .countdown {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 25px 15px;
-    text-align: center;
-    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
 }
 
-.countdown small {
-    color: var(--gold);
-    letter-spacing: 2px;
-}
+/* CONTENEDOR DE CADA UNIDAD */
 
-.timer {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 18px;
-}
-
-.time-unit strong {
-    display: block;
-    font-size: 30px;
-    color: var(--gold);
-}
-
-.time-unit span {
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 1px;
-}
-
-h2 {
-    color: var(--gold);
-    font-weight: normal;
-    font-size: 21px;
-    margin-bottom: 20px;
-}
-
-.mission {
-    border-left: 2px solid var(--border);
-    padding-left: 20px;
-    margin-left: 8px;
-}
-
-.event {
+.unit {
     position: relative;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 17px;
-    margin-bottom: 15px;
 }
 
-.event::before {
+.counter-card {
+    height: 165px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        180deg,
+        #242426 0%,
+        #171719 49.5%,
+        #101012 50%,
+        #19191b 100%
+    );
+
+    border: 1px solid #343436;
+    border-radius: 17px;
+
+    box-shadow:
+        0 3px 8px rgba(255,255,255,0.04),
+        inset 0 1px 2px rgba(255,255,255,0.06);
+}
+
+/* LÍNEA CENTRAL */
+
+.counter-card::after {
     content: "";
     position: absolute;
-    left: -27px;
-    top: 22px;
-    width: 10px;
-    height: 10px;
-    background: var(--gold);
-    border-radius: 50%;
+    width: 100%;
+    height: 1px;
+    background: rgba(0,0,0,0.8);
+    top: 50%;
+    left: 0;
+    box-shadow: 0 1px rgba(255,255,255,0.04);
 }
 
-.event.locked {
-    opacity: .48;
+/* NÚMEROS */
+
+.number {
+    font-size: clamp(65px, 14vw, 112px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    color: #f1f1f3;
+
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
 }
 
-.event h3 {
-    font-size: 16px;
-    font-weight: normal;
-    margin: 0 0 7px;
+/* PESTAÑAS LATERALES */
+
+.counter-card::before {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 27px;
+    left: -1px;
+    top: calc(50% - 13px);
+    background: #555557;
+    border-radius: 5px;
+    z-index: 3;
 }
 
-.event p {
-    color: var(--muted);
+.side-right {
+    position: absolute;
+    width: 9px;
+    height: 27px;
+    right: -1px;
+    top: calc(50% - 13px);
+    background: #555557;
+    border-radius: 5px;
+    z-index: 3;
+}
+
+.label {
+    display: block;
+    margin-top: 12px;
+
+    color: #c7c7c9;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* MENSAJE INFERIOR */
+
+.tagline {
+    margin-top: 42px;
+    padding: 0 10px;
+}
+
+.tagline h2 {
+    font-size: 18px;
+    color: #bdbdc0;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tagline p {
+    margin-top: 9px;
+    color: #77777a;
     font-size: 13px;
     line-height: 1.6;
-    margin-bottom: 0;
 }
 
-.event-date {
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    color: var(--gold);
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
-
-.event a {
-    display: inline-block;
-    color: var(--gold);
-    margin-top: 15px;
-    font-size: 13px;
-}
-
-.message {
-    background: #29232a;
-    border-radius: 10px;
-    padding: 22px;
-    text-align: center;
-    margin-top: 35px;
-    line-height: 1.8;
-    color: var(--muted);
-    font-style: italic;
-}
-
-.final {
-    display: none;
-    text-align: center;
-    border: 1px solid var(--gold);
-    padding: 30px 20px;
-    margin-top: 35px;
-    border-radius: 12px;
-}
-
-.final h2 {
-    font-size: 27px;
-}
-
-footer {
-    text-align: center;
-    margin-top: 50px;
-    color: #756a60;
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
+/* RESPONSIVE */
 
 @media (max-width: 420px) {
-    .timer {
-        gap: 12px;
+
+    .container {
+        max-width: 380px;
     }
 
-    .time-unit strong {
-        font-size: 25px;
+    h1 {
+        margin-bottom: 38px;
+    }
+
+    .countdown {
+        gap: 22px 16px;
+    }
+
+    .counter-card {
+        height: 125px;
+        border-radius: 14px;
+    }
+
+    .number {
+        font-size: 72px;
+    }
+
+    .tagline {
+        margin-top: 35px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<main class="container">
 
-    <header>
-        <div class="logo">ARCHIVO 28.12</div>
-        <div class="status">● SISTEMA ACTIVO</div>
-    </header>
-
-    <section class="hero">
-        <h1>HAY ALGO EN CAMINO.</h1>
-        <p>
-            Algunas sorpresas necesitan tiempo para prepararse.
-            Esta tiene una fecha especial.
-        </p>
-    </section>
+    <h1>COMING SOON</h1>
 
     <section class="countdown">
-        <small>CUENTA REGRESIVA · 28.12.2026</small>
 
-        <div class="timer">
-            <div class="time-unit">
-                <strong id="days">00</strong>
-                <span>DÍAS</span>
+        <div class="unit">
+            <div class="counter-card">
+                <span class="number" id="days">00</span>
+                <span class="side-right"></span>
             </div>
-
-            <div class="time-unit">
-                <strong id="hours">00</strong>
-                <span>HORAS</span>
-            </div>
-
-            <div class="time-unit">
-                <strong id="minutes">00</strong>
-                <span>MINUTOS</span>
-            </div>
-
-            <div class="time-unit">
-                <strong id="seconds">00</strong>
-                <span>SEGUNDOS</span>
-            </div>
+            <span class="label">DAYS</span>
         </div>
+
+        <div class="unit">
+            <div class="counter-card">
+                <span class="number" id="hours">00</span>
+                <span class="side-right"></span>
+            </div>
+            <span class="label">HOURS</span>
+        </div>
+
+        <div class="unit">
+            <div class="counter-card">
+                <span class="number" id="minutes">00</span>
+                <span class="side-right"></span>
+            </div>
+            <span class="label">MINUTES</span>
+        </div>
+
+        <div class="unit">
+            <div class="counter-card">
+                <span class="number" id="seconds">00</span>
+                <span class="side-right"></span>
+            </div>
+            <span class="label">SECONDS</span>
+        </div>
+
     </section>
 
-    <section>
-        <h2>Registro de la misión</h2>
-        <div class="mission" id="mission"></div>
-    </section>
-
-    <div class="message" id="mainMessage">
-        "No todas las respuestas llegan inmediatamente.
-        Algunas necesitan que prestes atención."
-    </div>
-
-    <section class="final" id="finalMessage">
-        <h2>TE AMO CON LOS 5 SENTIDOS ACTIVOS.</h2>
+    <section class="tagline">
+        <h2>Algo especial está tomando forma...</h2>
         <p>
-            Has llegado hasta aquí.
-            Pero todavía hay algo más que debes descubrir.
+            Por ahora, solo queda esperar.
         </p>
     </section>
 
-    <footer>
-        ACCESO PERSONAL · MISIÓN 28.12
-    </footer>
-
-</div>
+</main>
 
 <script>
 
-// ======================================
-// CONFIGURACIÓN DE LA MISIÓN
-// ======================================
+// FECHA INTERNA DEL EVENTO
+// No se muestra en pantalla.
 
-const birthday = new Date(2026, 11, 28, 0, 0, 0);
-
-const events = [
-
-    {
-        date: "2026-11-28",
-        title: "Inicio de la transmisión",
-        description: "Una primera señal ha llegado. La misión comienza.",
-        content: "Bienvenida a esta pequeña aventura. Hay algo que todavía no sabes...",
-        link: "",
-        linkText: ""
-    },
-
-    {
-        date: "2026-12-03",
-        title: "Una señal desconocida",
-        description: "Alguien intenta comunicarse contigo.",
-        content: "PRÓXIMA PISTA: Aquí aparecerá el mensaje o video.",
-        link: "",
-        linkText: "Ver mensaje"
-    },
-
-    {
-        date: "2026-12-08",
-        title: "Los primeros indicios",
-        description: "Es momento de prestar atención a los detalles.",
-        content: "PRÓXIMA PISTA: Aquí aparecerá el primer acertijo.",
-        link: "",
-        linkText: "Descubrir pista"
-    },
-
-    {
-        date: "2026-12-12",
-        title: "Un recuerdo especial",
-        description: "Hay cosas que merecen permanecer para siempre.",
-        content: "PRÓXIMA PISTA: Contenido pendiente.",
-        link: "",
-        linkText: "Abrir archivo"
-    },
-
-    {
-        date: "2026-12-17",
-        title: "Una nueva señal",
-        description: "Algo está cada vez más cerca.",
-        content: "PRÓXIMA PISTA: Contenido pendiente.",
-        link: "",
-        linkText: "Ver pista"
-    },
-
-    {
-        date: "2026-12-22",
-        title: "El mensaje oculto",
-        description: "Cinco elementos. Una sola historia.",
-        content: "PRÓXIMA PISTA: Contenido pendiente.",
-        link: "",
-        linkText: "Descubrir"
-    },
-
-    {
-        date: "2026-12-26",
-        title: "Cuenta regresiva",
-        description: "La última fase está por comenzar.",
-        content: "PRÓXIMA PISTA: Contenido pendiente.",
-        link: "",
-        linkText: "Abrir"
-    },
-
-    {
-        date: "2026-12-28",
-        title: "El desenlace",
-        description: "Ha llegado el momento de descubrirlo todo.",
-        content: "La misión ha llegado a su destino.",
-        link: "",
-        linkText: ""
-    }
-
-];
-
-// ======================================
-// CUENTA REGRESIVA
-// ======================================
+const targetDate = new Date(2026, 11, 28, 0, 0, 0);
 
 function updateCountdown() {
 
     const now = new Date();
-    const difference = birthday - now;
+    const difference = targetDate - now;
 
     if (difference <= 0) {
+
         document.getElementById("days").textContent = "00";
         document.getElementById("hours").textContent = "00";
         document.getElementById("minutes").textContent = "00";
         document.getElementById("seconds").textContent = "00";
+
+        document.querySelector("h1").textContent =
+            "THE MOMENT HAS ARRIVED";
+
+        document.querySelector(".tagline h2").textContent =
+            "Es hora de descubrirlo.";
+
         return;
     }
 
     const days = Math.floor(difference / 86400000);
-    const hours = Math.floor((difference % 86400000) / 3600000);
-    const minutes = Math.floor((difference % 3600000) / 60000);
-    const seconds = Math.floor((difference % 60000) / 1000);
 
-    document.getElementById("days").textContent = days;
-    document.getElementById("hours").textContent = hours;
-    document.getElementById("minutes").textContent = minutes;
-    document.getElementById("seconds").textContent = seconds;
+    const hours = Math.floor(
+        (difference % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+        (difference % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (difference % 60000) / 1000
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
 }
-
-// ======================================
-// REGISTRO DE PISTAS
-// ======================================
-
-function renderEvents() {
-
-    const container = document.getElementById("mission");
-    const now = new Date();
-
-    container.innerHTML = "";
-
-    events.forEach((event, index) => {
-
-        const eventDate = new Date(event.date + "T00:00:00");
-        const unlocked = now >= eventDate;
-
-        const card = document.createElement("div");
-
-        card.className = unlocked ? "event" : "event locked";
-
-        const dateLabel = eventDate.toLocaleDateString("es-MX", {
-            day: "2-digit",
-            month: "long"
-        });
-
-        card.innerHTML = `
-            <div class="event-date">
-                ${dateLabel.toUpperCase()}
-            </div>
-
-            <h3>
-                ${unlocked ? event.title : "Señal pendiente"}
-            </h3>
-
-            <p>
-                ${unlocked
-                    ? event.description
-                    : "Esta información todavía no está disponible."}
-            </p>
-
-            ${unlocked ? `
-                <p>${event.content}</p>
-                ${event.link ? `
-                    <a href="${event.link}" target="_blank"
-                       rel="noopener noreferrer">
-                       ${event.linkText || "Abrir contenido"}
-                    </a>
-                ` : ""}
-            ` : ""}
-        `;
-
-        container.appendChild(card);
-    });
-
-    // Mensaje final
-    const finalDate = new Date("2026-12-28T00:00:00");
-    if (now >= finalDate) {
-        document.getElementById("finalMessage").style.display = "block";
-        document.getElementById("mainMessage").textContent =
-            "Toda historia tiene un destino. Esta apenas comienza.";
-    }
-}
-
-// ======================================
-// INICIO
-// ======================================
 
 updateCountdown();
-renderEvents();
 
 setInterval(updateCountdown, 1000);
-
-// Actualizar las pistas si la página
-// permanece abierta al llegar una fecha.
-setInterval(renderEvents, 60000);
 
 </script>
 
