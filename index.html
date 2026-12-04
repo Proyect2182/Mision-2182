@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,6 +8,12 @@
 <title>Coming Soon</title>
 
 <style>
+:root {
+    --background: #050505;
+    --text: #f1f1f1;
+    --red: #8f1018;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -16,9 +21,10 @@
 }
 
 body {
-    background: #050505;
-    color: #f1f1f1;
+    background: var(--background);
+    color: var(--text);
     min-height: 100vh;
+    min-height: 100svh;
     font-family: Arial, Helvetica, sans-serif;
 
     display: flex;
@@ -26,22 +32,130 @@ body {
     align-items: center;
 
     padding: 30px 20px;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
 }
+
+/* =================================
+   FONDO: ERROR
+================================= */
+
+body::before {
+    content: "ERROR";
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(-12deg);
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(130px, 27vw, 340px);
+    font-weight: 900;
+    letter-spacing: 12px;
+
+    color: rgba(155, 12, 22, 0.24);
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    z-index: 0;
+
+    text-shadow:
+        4px 0 rgba(130, 0, 0, 0.15),
+        -4px 0 rgba(80, 0, 0, 0.15);
+
+    animation: errorGlitch 6s infinite;
+}
+
+/* =================================
+   INTERFERENCIA / SCANLINES
+================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(255,255,255,0.025) 4px,
+            transparent 5px
+        );
+
+    opacity: 0.55;
+
+    animation: scanlines 8s linear infinite;
+}
+
+@keyframes errorGlitch {
+
+    0%, 88%, 100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-12deg);
+    }
+
+    90% {
+        opacity: 0.65;
+        transform: translate(-49%, -50%) rotate(-12deg);
+    }
+
+    92% {
+        opacity: 1;
+        transform: translate(-51%, -49%) rotate(-12deg);
+    }
+
+    94% {
+        opacity: 0.75;
+        transform: translate(-50%, -51%) rotate(-12deg);
+    }
+}
+
+@keyframes scanlines {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 100px;
+    }
+}
+
+/* =================================
+   CONTENEDOR PRINCIPAL
+================================= */
 
 .container {
     width: 100%;
     max-width: 560px;
     text-align: center;
+
+    position: relative;
+    z-index: 1;
 }
+
+/* =================================
+   TITULO
+================================= */
 
 h1 {
     font-size: clamp(30px, 7vw, 42px);
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     margin-bottom: 48px;
 }
 
-/* GRID DEL CONTADOR */
+/* =================================
+   CONTADOR
+================================= */
 
 .countdown {
     display: grid;
@@ -49,16 +163,16 @@ h1 {
     gap: 32px;
 }
 
-/* CONTENEDOR DE CADA UNIDAD */
-
 .unit {
     position: relative;
 }
 
+/* TARJETAS */
+
 .counter-card {
     height: 165px;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 
     display: flex;
     align-items: center;
@@ -66,34 +180,38 @@ h1 {
 
     background: linear-gradient(
         180deg,
-        #242426 0%,
-        #171719 49.5%,
-        #101012 50%,
-        #19191b 100%
+        rgba(38,38,40,0.94) 0%,
+        rgba(24,24,26,0.94) 49.5%,
+        rgba(14,14,16,0.94) 50%,
+        rgba(25,25,27,0.94) 100%
     );
 
-    border: 1px solid #343436;
+    border: 1px solid #38383a;
     border-radius: 17px;
 
     box-shadow:
-        0 3px 8px rgba(255,255,255,0.04),
-        inset 0 1px 2px rgba(255,255,255,0.06);
+        0 4px 15px rgba(0,0,0,0.5),
+        inset 0 1px 2px rgba(255,255,255,0.07);
 }
 
-/* LÍNEA CENTRAL */
+/* LINEA CENTRAL */
 
 .counter-card::after {
     content: "";
+
     position: absolute;
     width: 100%;
     height: 1px;
-    background: rgba(0,0,0,0.8);
+
+    background: rgba(0,0,0,0.85);
+
     top: 50%;
     left: 0;
-    box-shadow: 0 1px rgba(255,255,255,0.04);
+
+    box-shadow: 0 1px rgba(255,255,255,0.06);
 }
 
-/* NÚMEROS */
+/* NUMEROS */
 
 .number {
     font-size: clamp(65px, 14vw, 112px);
@@ -103,32 +221,42 @@ h1 {
 
     font-variant-numeric: tabular-nums;
     line-height: 1;
+
+    text-shadow: 0 2px 3px rgba(0,0,0,0.3);
 }
 
 /* PESTAÑAS LATERALES */
 
-.counter-card::before {
-    content: "";
+.side-left,
+.side-right {
     position: absolute;
+
     width: 9px;
     height: 27px;
-    left: -1px;
+
     top: calc(50% - 13px);
-    background: #555557;
+
+    background: linear-gradient(
+        90deg,
+        #363638,
+        #777779,
+        #414143
+    );
+
     border-radius: 5px;
+
     z-index: 3;
 }
 
-.side-right {
-    position: absolute;
-    width: 9px;
-    height: 27px;
-    right: -1px;
-    top: calc(50% - 13px);
-    background: #555557;
-    border-radius: 5px;
-    z-index: 3;
+.side-left {
+    left: -6px;
 }
+
+.side-right {
+    right: -6px;
+}
+
+/* ETIQUETAS */
 
 .label {
     display: block;
@@ -139,7 +267,9 @@ h1 {
     font-weight: 700;
 }
 
-/* MENSAJE INFERIOR */
+/* =================================
+   MENSAJE INFERIOR
+================================= */
 
 .tagline {
     margin-top: 42px;
@@ -160,7 +290,9 @@ h1 {
     line-height: 1.6;
 }
 
-/* RESPONSIVE */
+/* =================================
+   RESPONSIVE
+================================= */
 
 @media (max-width: 420px) {
 
@@ -188,67 +320,22 @@ h1 {
     .tagline {
         margin-top: 35px;
     }
-}
 
-
-/* =================================
-   FONDO: ERROR GLITCH
-================================= */
-
-body::before {
-    content: "ERROR";
-
-    position: fixed;
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%) rotate(-12deg);
-
-    font-family: Arial, sans-serif;
-    font-size: clamp(100px, 25vw, 280px);
-    font-weight: 900;
-    letter-spacing: 12px;
-
-    color: rgba(150, 15, 15, 0.10);
-
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 0;
-
-    animation: glitch 5s infinite;
-}
-
-/* Mantener el contenido delante del fondo */
-
-.container {
-    position: relative;
-    z-index: 1;
-}
-
-/* Animación de interferencia */
-
-@keyframes glitch {
-
-    0%, 90%, 100% {
-        opacity: 0.10;
-        transform: translate(-50%, -50%) rotate(-12deg);
-    }
-
-    92% {
-        opacity: 0.25;
-        transform: translate(-49%, -51%) rotate(-12deg);
-    }
-
-    94% {
-        opacity: 0.04;
-        transform: translate(-51%, -50%) rotate(-12deg);
-    }
-
-    96% {
-        opacity: 0.16;
+    body::before {
+        font-size: 135px;
+        letter-spacing: 5px;
     }
 }
-    
+
+/* Reducir movimiento si el dispositivo lo solicita */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 
@@ -262,6 +349,7 @@ body::before {
 
         <div class="unit">
             <div class="counter-card">
+                <span class="side-left"></span>
                 <span class="number" id="days">00</span>
                 <span class="side-right"></span>
             </div>
@@ -270,6 +358,7 @@ body::before {
 
         <div class="unit">
             <div class="counter-card">
+                <span class="side-left"></span>
                 <span class="number" id="hours">00</span>
                 <span class="side-right"></span>
             </div>
@@ -278,6 +367,7 @@ body::before {
 
         <div class="unit">
             <div class="counter-card">
+                <span class="side-left"></span>
                 <span class="number" id="minutes">00</span>
                 <span class="side-right"></span>
             </div>
@@ -286,6 +376,7 @@ body::before {
 
         <div class="unit">
             <div class="counter-card">
+                <span class="side-left"></span>
                 <span class="number" id="seconds">00</span>
                 <span class="side-right"></span>
             </div>
@@ -295,10 +386,13 @@ body::before {
     </section>
 
     <section class="tagline">
+
         <h2>Algo especial está tomando forma...</h2>
+
         <p>
             Por ahora, solo queda esperar.
         </p>
+
     </section>
 
 </main>
@@ -306,7 +400,6 @@ body::before {
 <script>
 
 // FECHA INTERNA DEL EVENTO
-// No se muestra en pantalla.
 
 const targetDate = new Date(2026, 11, 28, 0, 0, 0);
 
