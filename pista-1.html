@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Archivo 01</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #050505;
+    color: #e8dfcd;
+    font-family: Georgia, 'Times New Roman', serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 20px;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* =================================
+   IMAGEN DE FONDO: OREJA
+================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image: url("./oreja.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(85vw, 650px);
+
+    opacity: 0.085;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =================================
+   CONTENEDOR PRINCIPAL
+================================= */
+
+.container {
+    width: 100%;
+    max-width: 570px;
+    text-align: center;
+}
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+.header {
+    margin-bottom: 32px;
+}
+
+.header .reference {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #9b8050;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    color: #d5b574;
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.header p {
+    margin-top: 12px;
+    color: #77736a;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   CARTA CENTRAL
+================================= */
+
+.card {
+    position: relative;
+
+    width: 100%;
+    padding: 35px 27px;
+
+    background: rgba(5, 5, 5, 0.88);
+
+    border: 1px solid #8d7446;
+
+    box-shadow:
+        0 0 25px rgba(0,0,0,0.8),
+        inset 0 0 25px rgba(180,140,70,0.025);
+}
+
+/* MARCO INTERIOR */
+
+.card::before {
+    content: "";
+
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid rgba(180,145,85,0.28);
+
+    pointer-events: none;
+}
+
+/* =================================
+   DETALLES DE LA CARTA
+================================= */
+
+.card-number {
+    color: #c7a45e;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.card-title {
+    color: #c7a45e;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 23px;
+}
+
+.separator {
+    width: 55px;
+    height: 1px;
+    background: #80683e;
+    margin: 0 auto 25px;
+}
+
+/* =================================
+   ADIVINANZA
+================================= */
+
+.riddle {
+    font-size: clamp(15px, 3.5vw, 18px);
+    line-height: 1.9;
+    font-weight: normal;
+    color: #e4dccd;
+    margin-bottom: 25px;
+}
+
+.question {
+    color: #d2b16f;
+    font-size: 19px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+.footer {
+    margin-top: 35px;
+    font-family: Arial, sans-serif;
+}
+
+.footer .progress {
+    color: #a58b5c;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.footer .message {
+    margin-top: 13px;
+    font-size: 9px;
+    color: #55524b;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 25px 17px;
+    }
+
+    body::before {
+        background-size: 110vw;
+        opacity: 0.075;
+    }
+
+    .card {
+        padding: 30px 22px;
+    }
+
+    .header {
+        margin-bottom: 25px;
+    }
+
+    .riddle {
+        line-height: 1.85;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="header">
+
+        <div class="reference">
+            ARCHIVO CONFIDENCIAL
+        </div>
+
+        <h1>UNA SEÑAL HA SIDO DETECTADA</h1>
+
+        <p>EL COMIENZO DE ALGO ESPECIAL</p>
+
+    </header>
+
+    <section class="card">
+
+        <div class="card-number">I</div>
+
+        <div class="card-title">
+            EXPEDIENTE 001
+        </div>
+
+        <div class="separator"></div>
+
+        <p class="riddle">
+            No tengo ojos para verte ni manos para tocarte,
+            pero soy la puerta por donde entra tu voz para enamorarme.
+
+            Guardo en secreto tus susurros, tus risas y cada
+            «te quiero» que me das, convirtiendo el aire en la
+            melodía que más me gusta escuchar.
+        </p>
+
+        <div class="separator"></div>
+
+        <p class="question">
+            ¿Qué soy?
+            <br>
+            ¿Dónde estoy?
+        </p>
+
+    </section>
+
+    <footer class="footer">
+
+        <div class="progress">
+            01 — 03
+        </div>
+
+        <div class="message">
+            UNA PISTA. UNA RESPUESTA.
+        </div>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
