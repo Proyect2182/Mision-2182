@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Coming Soon</title>
+<title>So Soon</title>
 
 <style>
 :root {
@@ -42,7 +42,7 @@ body {
 ================================= */
 
 body::before {
-    content: "ERROR";
+    content: "FOUND";
 
     position: fixed;
     top: 50%;
@@ -55,7 +55,7 @@ body::before {
     font-weight: 900;
     letter-spacing: 12px;
 
-    color: rgba(155, 12, 22, 0.24);
+    color: rgba(40, 167, 69, 0.24);
 
     white-space: nowrap;
     pointer-events: none;
@@ -267,6 +267,8 @@ h1 {
     font-weight: 700;
 }
 
+
+
 /* =================================
    MENSAJE INFERIOR
 ================================= */
@@ -336,6 +338,51 @@ h1 {
     }
 }
 
+/* =================================
+   BOTÓN DE LA PRIMERA PISTA
+================================= */
+
+.mystery-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 28px;
+    padding: 15px 27px;
+
+    border: 1px solid #927442;
+    border-radius: 3px;
+
+    color: #d7b66f;
+    background: rgba(15, 13, 10, 0.85);
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.mystery-button span {
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.mystery-button:hover {
+    background: #927442;
+    color: #050505;
+    box-shadow: 0 0 20px rgba(180, 140, 70, 0.2);
+}
+
+.mystery-button:hover span {
+    transform: translateX(5px);
+}
+
+    
 </style>
 </head>
 
@@ -385,15 +432,24 @@ h1 {
 
     </section>
 
-    <section class="tagline">
+   <section class="tagline">
 
-        <h2>Algo especial está tomando forma...</h2>
+    <h2>Algo se ha encontrado...</h2>
 
-        <p>
-            Por ahora, solo queda esperar.
-        </p>
+    <p>
+        ¿Cuál será la respuesta?
+    </p>
 
-    </section>
+    <a href="https://proyect2182.github.io/Mision-2182/pista-1.html"
+       class="mystery-button">
+
+        DESCUBRIR EXPEDIENTE 001
+
+        <span>→</span>
+
+    </a>
+
+</section>
 
 </main>
 
